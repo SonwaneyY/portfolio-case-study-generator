@@ -1,0 +1,16 @@
+fernwood checkout - my running notes (noor)
+
+- mobile checkout is bad. everyone knows. Tomas (PM) wants it fixed before holiday
+- we looked at the funnel, biggest drop is the address step?? need to confirm w/ data
+- if we fix address form should get us like +20% conversion easy   <- tomas's guess, not mine
+- we ran sessions w/ 11 ppl (see research folder). 8 of them bailed or got stuck at address. the form has NINE fields on mobile. nine.
+- idea: one page checkout. everything on one screen.
+   -> built it, tested w 5 people. 4 of 5 never saw the order summary bc it was below the fold, 2 thought they'd been charged twice. killed it. 
+- went back to steps but: address AFTER payment sheet (apple pay / gpay gives us address for free), form cut 9 -> 4 fields, postcode lookup
+- guest checkout: tomas didnt want it (marketing wants accounts). I pushed for it. compromise = guest by default, "save my details" checkbox on confirmation
+- Dev built the payment sheet integration, I did flows + address form + prototype + ran the sessions. Lena (content) rewrote error msgs
+- order confirmation: ppl kept emailing "did my order go through". new confirmation screen w/ order number big + email sent state
+- shipped oct 6
+
+things i'd do different: should have looked at the support tickets BEFORE the research not after. the "did it go through" thing was sitting right there
+also never tested with screen reader properly. did a pass w/ voiceover but not real users

@@ -1,0 +1,14 @@
+{
+  "name": "sonwaney",
+  "owner": {
+    "name": "Yash Sonwaney",
+    "url": "https://yashsonwaney.com"
+  },
+  "plugins": [
+    {
+      "name": "case-study",
+      "source": "./",
+      "description": "Turn a messy project folder into a portfolio-ready case study. Reads your files, sources every number, asks only for what is missing, and never invents metrics."
+    }
+  ]
+}

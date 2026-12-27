@@ -1,6 +1,6 @@
 # PROJECT.md — Case Study Context
 
-Copy this file into your project folder and fill it in. The `/case-study` skill uses this as primary context.
+Copy this file into your project folder as `PROJECT.md` and fill in what you can. The case study skill reads it first and trusts it over everything else in the folder.
 
 **Delete this instruction block before filling in.**
 
