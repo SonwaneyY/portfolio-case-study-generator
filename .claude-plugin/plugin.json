@@ -1,0 +1,14 @@
+{
+  "name": "case-study",
+  "displayName": "Case Study",
+  "version": "2.0.0",
+  "description": "Turn a messy project folder into a portfolio-ready case study. Reads your files, sources every number, asks only for what is missing, and never invents metrics.",
+  "author": {
+    "name": "Yash Sonwaney",
+    "url": "https://yashsonwaney.com"
+  },
+  "homepage": "https://github.com/SonwaneyY/portfolio-case-study-generator",
+  "repository": "https://github.com/SonwaneyY/portfolio-case-study-generator",
+  "license": "MIT",
+  "keywords": ["case-study", "portfolio", "design", "ux", "writing", "interview"]
+}

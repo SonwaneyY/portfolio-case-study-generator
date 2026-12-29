@@ -1,0 +1,4 @@
+Marcus T., front desk Northgate
+- system auto assigns next available slot when provider orders a follow up. patient isn't asked
+- "we hand them a card with a time on it. half of them look at it like, I work then"
+- rebooking by phone takes him 5 to 10 min each

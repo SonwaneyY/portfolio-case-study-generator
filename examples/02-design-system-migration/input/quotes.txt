@@ -1,0 +1,3 @@
+stefan (head of eng) 10 june: "this is the first time a design change went out to every app on the same day"
+kofi billing: "I was a no in March. The lookup page is what got me."
+customs lead, sept: "still want dark mode"

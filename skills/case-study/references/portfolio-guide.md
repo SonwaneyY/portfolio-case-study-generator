@@ -9,28 +9,28 @@
 5. **Self-awareness** — What would you do differently?
 6. **Communication clarity** — Is this easy to follow in 5 minutes?
 
-## Patterns from Top Designers
+## Patterns in Strong Case Studies
 
-### Simon Pan (Google, Uber)
+### The thesis-led case study
 - Leads with a bold thesis statement about the project
-- Heavy emphasis on the problem space before showing any solutions
+- Spends real time on the problem space before showing any solution
 - Uses data and user quotes to ground decisions
-- Clean visual hierarchy — lots of whitespace, strategic image placement
+- Clean visual hierarchy: whitespace and deliberate image placement
 - Ends with measurable impact
 
-### Tiffany Eaton (Spotify, Dropbox)
-- Opens with the emotional hook — why does this matter to real people?
-- Shows the messy middle — sticky notes, whiteboard sketches, failed iterations
+### The process-led case study
+- Opens with the emotional hook: why does this matter to real people?
+- Shows the messy middle: sticky notes, whiteboard sketches, failed iterations
 - Pairs every design decision with the insight that drove it
-- Concise writing — punchy sentences, no filler
-- Reflection section: what she learned, what she'd change
+- Concise writing: punchy sentences, no filler
+- Ends with a reflection on what was learned and what would change
 
-### Mehmet Aydin Bas (Meta, Lyft)
-- Strategic framing: positions every project as a business problem first
+### The business-led case study
+- Frames the project as a business problem first
 - Shows competitive analysis and market context
-- Detailed interaction design rationale
-- Before/after comparisons with clear metrics
-- Keeps it scannable with clear section headers
+- Gives detailed interaction design rationale
+- Uses before and after comparisons with clear metrics
+- Stays scannable with clear section headers
 
 ## Universal Principles
 

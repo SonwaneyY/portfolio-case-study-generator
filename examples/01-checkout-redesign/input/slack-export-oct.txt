@@ -1,0 +1,15 @@
+#checkout-refresh export
+
+[6 Oct 09:12] tomas: its live 🚀
+[6 Oct 09:14] dev: payment sheet is behind flag for 10% first, rest get new address form
+[8 Oct 16:40] tomas: early look, completion is at 74%!!! told you 20%
+[8 Oct 16:44] noor: thats 2 days of data and its only the 10% apple pay cohort. can we not put that in the board update yet
+[8 Oct 16:45] tomas: fine
+[9 Oct 11:02] dev: honestly if kev had reviewed my PR on time we would have shipped the week before. useless
+[13 Oct 10:30] dev: flag at 100% now
+[14 Oct 09:00] lena: error copy all in. "That postcode doesn't look right. Try it without the space?" etc
+[21 Oct 14:15] tomas: @noor can you do the readout for the 3 nov leadership mtg
+[21 Oct 14:16] noor: yes. will wait for 4 full weeks so its apples to apples w/ september
+[4 Nov 09:20] tomas: readout went well. ceo asked if we can do the same thing to the basket page
+[4 Nov 09:22] tomas: also marketing still grumpy about guest checkout lol. account creation is down
+[4 Nov 09:25] noor: its down at checkout but 31% tick "save my details" on the confirmation screen. its in the readout

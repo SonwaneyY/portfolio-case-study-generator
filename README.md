@@ -1,142 +1,188 @@
-![Portfolio Case Study Generator — a Claude Code skill that turns raw project notes into recruiter-ready design case studies](assets/social-preview.png)
+# Portfolio Case Study Generator
 
-# Portfolio Case Study Generator — A Claude Code Skill for Designers
+> A Claude Code plugin that turns a messy project folder into a portfolio-ready case study. It reads your files, sources every number, asks only for what is missing, and never invents a metric.
 
-> Generate recruiter-ready portfolio case studies from raw project notes. A Claude Code skill that turns messy UX, product, and design work into structured, compelling case studies in 9 story formats.
+![30-second demo: install, point at a messy folder, answer a few questions, get a sourced case study](assets/demo.gif)
 
-Turn raw project notes into polished design case studies that tell the story of your process, decisions, and impact. Built as a [Claude Code skill](https://docs.anthropic.com/en/docs/claude-code) you can drop into your `~/.claude/skills/` folder and invoke on demand. Works for portfolio sites, interview walkthroughs, and case study presentations.
+```bash
+claude plugin install case-study --marketplace SonwaneyY/portfolio-case-study-generator
+```
 
-## Why this skill?
+Then open your project folder in Claude Code and type `/case-study:case-study`.
 
-Most designers know their work is strong but freeze up when it's time to write about it. Case studies end up either too thin (just screenshots) or too long (every Figma iteration documented). This skill gives Claude the structure, tone, and storytelling conventions that top portfolios use — so you can go from messy project notes to a scannable, hire-worthy case study in one pass.
+Made by Yash Sonwaney, product designer and strategist. **[See my portfolio →](https://yashsonwaney.com/?utm_source=github&utm_medium=readme&utm_campaign=case-study-skill)**
 
-**Good for:**
-- Product designers assembling a portfolio
-- UX designers preparing interview case study walkthroughs
-- Design leads documenting work for internal showcases
-- Freelancers writing client-ready project recaps
+## Before and after
 
-## What's inside
+Three messy folders, and what the skill wrote from each. The projects are invented test cases. The output is the skill's own, unedited. Every folder and every full case study is in [`examples/`](examples/).
 
-| File | Purpose |
-|---|---|
-| `SKILL.md` | The skill definition Claude loads — structure, writing tips, best practices |
-| `PROJECT-TEMPLATE.md` | A fill-in-the-blank template for a single case study |
-| `design-portfolio-guide.md` | Broader guidance for assembling a portfolio of case studies |
-| `slide-template.md` | Presentation-deck layout for walking through a case study live |
-| `tone-guide.md` | Voice and tone conventions — first-person, specific, quantified |
-| `references.md` | Reference links and exemplars |
+### 1. A checkout redesign with three versions of the result
 
-## The case study structure
+**Before** ([folder](examples/01-checkout-redesign/input))
 
-Every case study produced by this skill follows a six-part arc:
+```
+notes.txt                       "should get us like +20% conversion easy  <- tomas's guess"
+slack-export-oct.txt            "early look, completion is at 74%!!!"
+results/readout_FINAL.md        "58.2% -> 70.1%  (3 weeks, not like for like)"
+results/readout_FINAL_v2.md     "58.2% -> 71.4%"
+research/interviews_raw copy.md
+visuals/IMG_4471.jpg
+todo.md                         "oat milk. renew railcard. portfolio!!!"
+```
 
-1. **Overview** — role, timeline, hook metric
-2. **Challenge** — business context, user pain, constraints
-3. **Process** — research, ideation, key decisions, iteration
-4. **Solution** — final design walkthrough and rationale
-5. **Impact** — quantitative and qualitative results
-6. **Reflection** — learnings and what you'd do differently
+**After** ([full case study](examples/01-checkout-redesign/output/case-study.md))
+
+> **Fernwood mobile checkout: completion from 58.2% to 71.4%**
+>
+> Mobile checkout completion at Fernwood rose from 58.2% to 71.4%, comparing the four weeks before launch with the four weeks after full rollout. [...] An early read after two days showed 74%, but it covered only that 10% cohort, so I kept it out of the board update.
+
+It picked the like-for-like number, checked it against the dashboard export, and left the PM's 20% guess out.
+
+### 2. A design system under NDA, with a target nobody could measure
+
+**Before** ([folder](examples/02-design-system-migration/input))
+
+```
+NDA-reminder.txt                "we can't disclose the client's identity or any commercial figures"
+old/proposal_v1.md              "40% faster UI delivery. 100% team adoption within 6 months"
+adoption.csv                    14 of 19 teams by September
+meeting-notes/2025-04-22 token debate.md
+scratch.md                      "did NOT hit 100% adoption. did not hit 40% faster, nobody can even measure it"
+Keel-handover-deck-FINAL(2).pptx
+```
+
+**After** ([full case study](examples/02-design-system-migration/output/case-study.md))
+
+> **A design system that 14 of 19 teams adopted, after two that nobody used**
+>
+> In seven months, 14 of a freight company's 19 product teams moved onto a shared set of design tokens, and 11 of them were using at least one shared component. [...] Delivery speed was never measured, because the company had no clean cycle-time data per team.
+
+It found the NDA note on its own, removed the client, the fee and the system's name, and wrote the unmet goals as unmet.
+
+### 3. Research for a pilot that was cancelled
+
+**Before** ([folder](examples/03-clinic-scheduling-research/input))
+
+```
+PROJECT.md                      "Too many missed appointments. 12 interviews."
+synthesis.md                    "14 interviews: 9 staff, 5 patients"
+pilot-plan.md                   "Target: no-show rate from 23% to 15%"
+email-from-amara.txt            "The board froze all discretionary spend. We can't start on the 17th."
+interviews/p06_patient.txt
+invoice-notes.txt
+deck_draft_v4.key
+```
+
+**After** ([full case study](examples/03-clinic-scheduling-research/output/case-study.md))
+
+> **The patients already knew: reframing no-shows at a community health clinic**
+>
+> Three Rivers Community Health was about to buy a reminder platform to fix missed appointments. My research showed that patients already knew about the appointments they were missing. The board did not approve the platform. The pilot I designed in its place was frozen by a spending freeze five days before it was due to start, and it has not run.
+
+It asked which interview count was right, kept the 15% as a target, left out a patient's health details, and built the story on what the research changed.
+
+Each example folder also has a `transcript.md` with what the skill asked and the source table it handed back.
+
+## How it works
+
+1. **Reads first.** Every file in the folder, including the chat export and the CSV. It prefers the newest version of a document and skips anything unrelated.
+2. **Builds an evidence ledger.** Each fact gets a source file. Each number gets a label: confirmed, conflicting, target, unsourced or missing.
+3. **Asks only for the gaps.** Up to five questions, such as which of two numbers is right, or what you did yourself when the notes say "we". If the files answer everything, it asks nothing.
+4. **Drafts in the format that fits.** Ten story formats, chosen by audience and project type. You can name one yourself.
+5. **Checks and hands over.** The case study is saved as `case-study.md`. You get a source table for every number and a list of open items.
+
+What it will not do:
+
+- Invent a number, a quote, a team size or a date
+- Turn a goal into a result
+- Claim team work as yours
+- Name a client when the folder has an NDA note
+- Write your reflection for you
+
+## What is new in version 2
+
+| | Version 1 | Version 2 |
+|---|---|---|
+| Starts with | Seven intake questions | Reading your folder |
+| Questions | Always seven | Only what the files cannot answer, five at most |
+| Numbers | "Never invent numbers" | Every number labelled and traced to a file |
+| Conflicting sources | Not handled | Flagged and asked about |
+| Confidential work | Not handled | Anonymised by default when the folder says so |
+| No measurable result | Not handled | Written honestly, around decisions and influence |
+| Install | `git clone` into a folder | One command, as a plugin |
 
 ## Story formats
 
-The default six-part arc above is a strong baseline, but not every project fits the same shape. A bold redesign reads differently from a quiet usability fix; an interview walkthrough sounds different from a blog post. This skill can re-structure the same source material into whichever narrative format best serves your audience:
-
-| Format | Best for | Shape |
-|---|---|---|
-| **STAR** (Situation, Task, Action, Result) | Interview prep, recruiter scans | Tight, outcome-led, four crisp beats |
-| **Hero's Journey** | Long-form portfolio pieces | Status quo → call to adventure → trials → transformation |
-| **Problem → Solution → Impact** | Product design portfolios | Three-act, business-flavored |
-| **Before / After / Bridge** | Redesign and migration projects | Pain state → vision state → how you bridged it |
-| **Pyramid Principle** | Executive readouts, exec portfolios | Lead with the answer, then evidence, then detail |
-| **Pixar "Once upon a time…"** | Storytelling-forward decks | Once upon a time / every day / one day / because of that / until finally |
-| **Three-Act Structure** | Conference talks, live walkthroughs | Setup → confrontation → resolution |
-| **Jobs-to-be-Done narrative** | Strategy-led portfolios | When… I want to… so I can… |
-| **Decision Log** | Systems and platform work | A chronological chain of key decisions and their tradeoffs |
-
-Just tell the skill which one you want:
+| Format | Best for |
+|---|---|
+| Default Six-Part | Portfolio pages, interview walkthroughs |
+| STAR | Recruiter skims, interview answers |
+| Before / After / Bridge | Redesigns and migrations |
+| Problem, Solution, Impact | Research and strategy work |
+| Pyramid Principle | Executive readouts |
+| Decision Log | Design systems, platforms, cancelled work |
+| Hero's Journey | Long portfolio pieces, blog posts |
+| Three-Act | Conference talks |
+| Pixar | Decks and talks |
+| Jobs-to-be-Done | Work whose value is a change in behaviour |
 
 ```
-Use the case-study skill to write my checkout redesign as a Before/After/Bridge story
+/case-study:case-study write this up as STAR for a recruiter
 ```
 
-```
-/case-study — format it as STAR for an interview loop
-```
+## Install
 
-The skill will preserve your facts, role, and metrics while reshaping the arc, headings, and pacing to match the chosen format.
-
-## Installation
-
-### Option 1: Drop it into your Claude skills folder
+Needs [Claude Code](https://code.claude.com/docs) 2.1.292 or later.
 
 ```bash
-git clone https://github.com/SonwaneyY/portfolio-case-study-generator.git ~/.claude/skills/case-study
+claude plugin install case-study --marketplace SonwaneyY/portfolio-case-study-generator
 ```
 
-On Windows:
+Or from inside a Claude Code session:
 
-```powershell
-git clone https://github.com/SonwaneyY/portfolio-case-study-generator.git "$env:USERPROFILE\.claude\skills\case-study"
+```
+/plugin install case-study --marketplace SonwaneyY/portfolio-case-study-generator
 ```
 
-Claude Code will auto-discover the skill on next launch.
+### Upgrading from version 1
 
-### Option 2: Use it as a standalone template
+Version 1 was cloned into `~/.claude/skills/case-study`. Delete that folder, then run the install command above. The files moved, so `git pull` in the old folder will not work.
 
-Clone the repo anywhere and copy `PROJECT-TEMPLATE.md` into your portfolio project. Fill it in manually or feed it to any LLM with `SKILL.md` as the system prompt.
+### Without the plugin system
+
+Copy the `skills/case-study` folder into `~/.claude/skills/`. The skill is then available as `/case-study`.
 
 ## Usage
 
-Once installed as a Claude Code skill, just ask:
+Open the project folder in Claude Code and run:
 
 ```
-Use the case-study skill
+/case-study:case-study
 ```
 
-Or invoke it directly:
+You can also just ask: "write a case study from this folder". Add what you already know:
 
 ```
-/case-study
+/case-study:case-study this is for a hiring manager at a fintech, keep the client anonymous
 ```
 
-### What happens next
+No folder? Paste your notes into the chat and run the same command.
 
-The skill runs a **structured intake before drafting anything**. It will ask you 7 questions in a single message:
+For better results, copy [`project-template.md`](skills/case-study/references/project-template.md) into your folder as `PROJECT.md` and fill in what you can. The skill reads it first.
 
-1. The project in one sentence
-2. Project type (consumer app, B2B, redesign, design system, 0→1, etc.)
-3. Your role and team
-4. Audience (recruiter scan, interview loop, portfolio site, exec readout, conference talk, blog post)
-5. Story format — pick one of the 9 formats above, or say "unsure" and the skill will recommend one based on your project type and audience
-6. Your hook (the most impressive outcome)
-7. Raw material you have (notes, Figma links, metrics, quotes, transcripts)
+## What is in the repo
 
-Only after you answer does it draft. The result follows the format-specific beats and pacing for whichever shape you chose, preserves your facts and metrics (it will not invent numbers), and ends by offering to tighten, lengthen, reformat for a specific destination, or generate a second variant in a different format for comparison.
-
-If you've already given the skill some of this context in your opening message, it skips those questions and only asks the rest.
-
-## Writing principles this skill enforces
-
-- **First person for your contributions** — be specific about your role vs. the team
-- **Lead with the most impressive outcome** — the hook wins attention
-- **Show process, don't document every step** — highlight insight moments and pivots
-- **Quantify impact** wherever possible
-- **Edit ruthlessly** — shorter is better
+| Path | Purpose |
+|---|---|
+| `skills/case-study/SKILL.md` | The skill: the five steps, the formats and the writing rules |
+| `skills/case-study/references/` | Tone examples, a portfolio guide, a slide template and the `PROJECT.md` template |
+| `examples/` | Three messy input folders, the case studies written from them, and the transcripts |
+| `.claude-plugin/` | Plugin and marketplace manifests |
 
 ## Contributing
 
-Issues and PRs welcome. If you've shipped a portfolio using this skill and have improvements — tone tweaks, new sections, better templates — open a PR.
+Issues and pull requests are welcome. The most useful contribution is a messy folder the skill handled badly.
 
 ## License
 
 MIT
-
-## Related
-
-- [Claude Code](https://docs.anthropic.com/en/docs/claude-code) — the CLI this skill plugs into
-- [Anthropic Skills](https://docs.anthropic.com/en/docs/claude-code/skills) — official skill documentation
-
----
-
-**Keywords:** portfolio case study generator, claude code skill, design case study, ux case study, product design portfolio, portfolio template, case study writing, design storytelling, interview case study, claude ai skill, design portfolio generator

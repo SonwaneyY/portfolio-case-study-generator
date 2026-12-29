@@ -20,8 +20,8 @@
   <circle cx="124" cy="64" r="7" fill="#27c93f"/>
   <text class="mono dim" x="640" y="70" font-size="18" text-anchor="middle">claude code  —  case-study</text>
 
-  <text class="mono" x="90" y="140" font-size="22"><tspan class="green">$</tspan><tspan class="fg" xml:space="preserve">  /case-study</tspan></text>
-  <text class="mono dim" x="90" y="172" font-size="16">✦ intake → draft → ship</text>
+  <text class="mono" x="90" y="140" font-size="22"><tspan class="green">$</tspan><tspan class="fg" xml:space="preserve">  /case-study:case-study</tspan></text>
+  <text class="mono dim" x="90" y="172" font-size="16">✦ read the folder → source every number → ask the gaps → draft</text>
 
   <text class="mono art" x="90" y="248" font-size="22" xml:space="preserve">█████ █████ █████ █████   █████ █████ █   █ ████  █   █</text>
   <text class="mono art" x="90" y="276" font-size="22" xml:space="preserve">█     █   █ █     █       █       █   █   █ █   █ █   █</text>
@@ -30,10 +30,10 @@
   <text class="mono art" x="90" y="360" font-size="22" xml:space="preserve">█████ █   █ █████ █████   █████   █   █████ ████    █  </text>
 
   <text class="mono fg" x="90" y="430" font-size="34" font-weight="bold">portfolio case study generator</text>
-  <text class="mono dim" x="90" y="472" font-size="20">turn raw project notes into recruiter-ready case studies</text>
-  <text class="mono accent" x="90" y="504" font-size="20">9 story formats · STAR · Pyramid · Before/After/Bridge</text>
+  <text class="mono dim" x="90" y="472" font-size="20">turn a messy project folder into a portfolio-ready case study</text>
+  <text class="mono accent" x="90" y="504" font-size="20">10 story formats · every number sourced · nothing invented</text>
 
   <rect x="90" y="540" width="6" height="6" fill="#d97757"/>
   <text class="mono dim" x="110" y="552" font-size="18">github.com/SonwaneyY/portfolio-case-study-generator</text>
-  <text class="mono dim" x="1190" y="552" font-size="18" text-anchor="end">a Claude Code skill</text>
+  <text class="mono dim" x="1190" y="552" font-size="18" text-anchor="end">a Claude Code plugin</text>
 </svg>
